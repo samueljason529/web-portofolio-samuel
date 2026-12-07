@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Website Portofolio - XI TKJ 2</title>
+    <!-- Menghubungkan ke file CSS terpisah -->
+    <link rel="stylesheet" href="style.css">
+    <!-- Font Google & Icon FontAwesome untuk logo media sosial & skill -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+</head>
+
+<body>
+
+    <!-- Kontrol Radio Button (Disembunyikan di CSS, berfungsi sebagai penggerak slide murni CSS) -->
+    <input type="radio" name="slider" id="nav-home" checked>
+    <input type="radio" name="slider" id="nav-about">
+    <input type="radio" name="slider" id="nav-skill">
+    <input type="radio" name="slider" id="nav-exp">
+
+    <!-- ================= 1. BAGIAN HEADER ================= -->
+    <header>
+        <div class="logo-area">
+            <!-- Tempat Logo (Ganti src dengan file logo Anda jika ada) -->
+            <div class="logo-box">
+                <i class="fa-solid fa-network-wired"></i>
+            </div>
+            <h1>Website Portofolio</h1>
+        </div>
+
+        <nav class="menu">
+            <label for="nav-home" class="menu-item label-home">Home</label>
+            <label for="nav-about" class="menu-item label-about">About me</label>
+            <label for="nav-skill" class="menu-item label-skill">Skill</label>
+            <label for="nav-exp" class="menu-item label-exp">Experience</label>
+        </nav>
+    </header>
+
+    <!-- ================= 2. BAGIAN SECTION (FULL SCREEN SLIDER) ================= -->
+    <main class="slider-viewport">
+        <div class="slides-wrapper">
+
+            <!-- SLIDE 1: HOME -->
+            <section class="slide slide-home">
+                <div class="home-content">
+                    <span class="badge">Teknik Komputer & Jaringan</span>
+                    <h2>Selamat datang di website portofolio milik saya</h2>
+                    <p>Eksplorasi karya, keahlian jaringan, dan perjalanan belajar saya melalui menu di atas atau tombol
+                        di bawah ini.</p>
+                    <label for="nav-about" class="btn-cta">Kenali Saya Lebih Jauh <i
+                            class="fa-solid fa-arrow-right"></i></label>
+                </div>
+            </section>
+
+            <!-- SLIDE 2: ABOUT ME -->
+            <section class="slide slide-about">
+                <div class="glass-card about-container">
+                    <!-- Foto Aspek Rasio 3:4 di sebelah kiri -->
+                    <div class="photo-frame">
+                        <!-- Ganti link gambar di bawah dengan file foto Anda, misal: src="foto-saya.jpg" -->
+                        <img src="pas foto.png" alt="Foto Profil 3:4">
+                    </div>
+
+                    <!-- Biodata di sebelah kanan -->
+                    <div class="biodata-info">
+                        <h3>About Me</h3>
+                        <ul class="bio-list">
+                            <li><strong>Nama</strong> <span>: Samuel Jason First</span></li>
+                            <li><strong>NISN</strong> <span>: 0092925320</span></li>
+                            <li><strong>Kelas</strong> <span>: XI TKJ 2</span></li>
+                            <li><strong>Asal Sekolah</strong> <span>: SMK Negeri 1 Nglegok</span></li>
+                            <li><strong>Alamat</strong> <span>: Dusun Pacuh RT 03/RW 13, Desa Penataran, Kecamatan
+                                    Nglegok, Kabupaten Blitar</span></li>
+                            <li>
+                                <strong>Nomor HP</strong>
+                                <span>:
+                                    <a href="https://wa.me/6285739220178" target="_blank" class="wa-link">
+                                        <i class="fa-brands fa-whatsapp"></i> +62 857-3922-0178
+                                    </a>
+                                </span>
+                            </li>
+                        </ul>
+                        <div class="bio-desc">
+                            <strong>Deskripsi Singkat:</strong>
+                            <p>Saya adalah siswa jurusan Teknik Komputer dan Jaringan (TKJ) yang memiliki minat tinggi
+                                pada infrastruktur jaringan, administrasi server Linux, serta konfigurasi perangkat
+                                Mikrotik dan Cisco.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SLIDE 3: SKILL -->
+            <section class="slide slide-skill">
+                <div class="section-inner">
+                    <h3>Keahlian Teknik Komputer & Jaringan</h3>
+                    <div class="skill-grid">
+                        <div class="skill-card">
+                            <i class="fa-solid fa-server"></i>
+                            <h4>Cisco Networking</h4>
+                            <p>Konfigurasi dasar hingga lanjut (Routing static/dynamic(DHCP), OSPF, EIGRP, Redistribute,
+                                dan ACL).</p>
+                        </div>
+                        <div class="skill-card">
+                            <i class="fa-solid fa-ethernet"></i>
+                            <h4>Instalasi Jaringan LAN/WAN</h4>
+                            <p>Crimping kabel UTP (Straight & Cross), manajemen topologi jaringan, dan troubleshooting
+                                konektivitas.</p>
+                        </div>
+                        <div class="skill-card">
+                            <i class="fa-brands fa-linux"></i>
+                            <h4>Administrasi Server Linux</h4>
+                            <p>Instalasi dan konfigurasi Debian/Ubuntu Server (DNS, DHCP, Web Server Apache/Nginx, &
+                                SSH).</p>
+                        </div>
+                        <div class="skill-card">
+                            <i class="fa-solid fa-screwdriver-wrench"></i>
+                            <h4>Perakitan & Hardware PC</h4>
+                            <p>Perakitan komputer, instalasi sistem operasi Windows/Linux, serta perawatan dan perbaikan
+                                perangkat keras.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SLIDE 4: EXPERIENCE -->
+            <section class="slide slide-exp">
+                <div class="section-inner">
+                    <h3>Pengalaman Belajar di Sekolah</h3>
+                    <div class="timeline">
+                        <div class="timeline-item">
+                            <span class="year">Kelas X - Semester 1 & 2</span>
+                            <h4>Dasar-Dasar Komputer (Networking, SYSADMIN, INFRA)</h4>
+                            <p>Mempelajari hardware dan software dasar komputer, crimping kabel UTP, serta konfigurasi
+                                jaringan dasar. Melakukan konfigurasi web & dns server pada linux berbasis Nginx &
+                                Apache2. Mempelajari dan melakukan konfigurasi jaringan dasar di Cisco Packet Tracer.
+                            </p>
+                        </div>
+                        <div class="timeline-item">
+                            <span class="year">Kelas XI - Semester 1</span>
+                            <h4>Pemrograman web, cyber security, Networking (lanjutan), SYSADMIN (lanjutan), INFRA
+                                (lanjutan)</h4>
+                            <p>Mempelajari pemrograman web menggunakan HTML, CSS, dan JavaScript. Mempelajari prinsip
+                                dasar keamanan siber dan penerapannya dalam jaringan. Melakukan konfigurasi jaringan
+                                lanjutan menggunakan Cisco Packet Tracer. Melakukan konfigurasi web server melakukan
+                                docker.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+        </div>
+
+        <!-- Indikator Titik Slide di Bagian Bawah Section (Seperti pada gambar referensi) -->
+        <div class="slide-dots">
+            <label for="nav-home" class="dot dot-home"></label>
+            <label for="nav-about" class="dot dot-about"></label>
+            <label for="nav-skill" class="dot dot-skill"></label>
+            <label for="nav-exp" class="dot dot-exp"></label>
+        </div>
+    </main>
+
+    <!-- ================= 3. BAGIAN FOOTER ================= -->
+    <footer>
+        <div class="social-links">
+            <a href="https://instagram.com/samuel_jason218" target="_blank" class="social-item ig">
+                <i class="fa-brands fa-instagram"></i>
+                <span>@samuel_jason218</span>
+            </a>
+            <a href="https://tiktok.com/@username_tiktok" target="_blank" class="social-item tt">
+                <i class="fa-brands fa-tiktok"></i>
+                <span>TikTok</span>
+            </a>
+            <a href="https://youtube.com/@samueljasonfirst" target="_blank" class="social-item yt">
+                <i class="fa-brands fa-youtube"></i>
+                <span>@samueljasonfirst</span>
+            </a>
+        </div>
+    </footer>
+
+</body>
+
+</html>

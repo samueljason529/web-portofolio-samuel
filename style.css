@@ -1,0 +1,489 @@
+/* ================= RESET & PENGATURAN DASAR ================= */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    height: 100vh;
+    width: 100vw;
+    overflow: hidden; /* Mengunci layar agar Full Screen One Page (tidak scroll ke bawah) */
+    display: flex;
+    flex-direction: column;
+    background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #0f172a 100%);
+    color: #f8fafc;
+}
+
+/* Sembunyikan input radio */
+input[type="radio"] {
+    display: none;
+}
+
+/* ================= 1. HEADER (BAGIAN ATAS) ================= */
+header {
+    height: 70px;
+    padding: 0 5%;
+    background: rgba(15, 23, 42, 0.85);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 100;
+}
+
+.logo-area {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.logo-box {
+    width: 40px;
+    height: 40px;
+    background: linear-gradient(135deg, #38bdf8, #818cf8);
+    border-radius: 10px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 1.2rem;
+    color: #0f172a;
+    box-shadow: 0 4px 15px rgba(56, 189, 248, 0.4);
+}
+
+.logo-area h1 {
+    font-size: 1.25rem;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    background: linear-gradient(to right, #38bdf8, #a5b4fc);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.menu {
+    display: flex;
+    gap: 10px;
+}
+
+.menu-item {
+    padding: 8px 18px;
+    border-radius: 20px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    cursor: pointer;
+    color: #cbd5e1;
+    transition: all 0.3s ease;
+}
+
+.menu-item:hover {
+    color: #ffffff;
+    background: rgba(255, 255, 255, 0.1);
+}
+
+/* ================= 2. SECTION UTAMA (SLIDER FULL SCREEN) ================= */
+.slider-viewport {
+    flex: 1; /* Mengisi penuh ruang antara header dan footer */
+    width: 100%;
+    overflow: hidden;
+    position: relative;
+}
+
+.slides-wrapper {
+    display: flex;
+    width: 400%; /* 4 slide x 100% */
+    height: 100%;
+    transition: transform 0.7s cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+.slide {
+    width: 25%; /* 1/4 dari 400% = 100% layar */
+    height: 100%;
+    padding: 20px 6% 50px 6%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow-y: auto; /* Antisipasi jika layar kecil agar konten tetap terbaca */
+}
+
+/* --- LOGIKA PERPINDAHAN SLIDE & STATUS MENU AKTIF --- */
+#nav-home:checked ~ .slider-viewport .slides-wrapper { transform: translateX(0%); }
+#nav-about:checked ~ .slider-viewport .slides-wrapper { transform: translateX(-25%); }
+#nav-skill:checked ~ .slider-viewport .slides-wrapper { transform: translateX(-50%); }
+#nav-exp:checked ~ .slider-viewport .slides-wrapper { transform: translateX(-75%); }
+
+/* Highlight menu saat aktif */
+#nav-home:checked ~ header .label-home,
+#nav-about:checked ~ header .label-about,
+#nav-skill:checked ~ header .label-skill,
+#nav-exp:checked ~ header .label-exp {
+    background: linear-gradient(135deg, #38bdf8, #6366f1);
+    color: #ffffff;
+    font-weight: 600;
+    box-shadow: 0 4px 12px rgba(56, 189, 248, 0.35);
+}
+
+/* --- INDIKATOR TITIK (DOTS) DI BAWAH SECTION --- */
+.slide-dots {
+    position: absolute;
+    bottom: 16px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 10px;
+    z-index: 50;
+}
+
+.dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.3);
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.dot:hover {
+    background: rgba(255, 255, 255, 0.7);
+}
+
+#nav-home:checked ~ .slider-viewport .dot-home,
+#nav-about:checked ~ .slider-viewport .dot-about,
+#nav-skill:checked ~ .slider-viewport .dot-skill,
+#nav-exp:checked ~ .slider-viewport .dot-exp {
+    width: 28px;
+    border-radius: 10px;
+    background: #38bdf8;
+}
+
+/* --- STYLING SLIDE 1: HOME --- */
+.home-content {
+    text-align: center;
+    max-width: 750px;
+    animation: fadeIn 1s ease;
+}
+
+.badge {
+    display: inline-block;
+    padding: 6px 16px;
+    background: rgba(56, 189, 248, 0.15);
+    border: 1px solid rgba(56, 189, 248, 0.4);
+    color: #38bdf8;
+    border-radius: 50px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    margin-bottom: 18px;
+}
+
+.home-content h2 {
+    font-size: 2.6rem;
+    line-height: 1.3;
+    margin-bottom: 15px;
+    background: linear-gradient(to right, #ffffff, #94a3b8);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.home-content p {
+    color: #94a3b8;
+    font-size: 1.05rem;
+    margin-bottom: 28px;
+}
+
+.btn-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 28px;
+    background: linear-gradient(135deg, #38bdf8, #6366f1);
+    color: #fff;
+    border-radius: 30px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.btn-cta:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 25px rgba(56, 189, 248, 0.4);
+}
+
+/* --- STYLING SLIDE 2: ABOUT ME --- */
+.about-container {
+    display: flex;
+    align-items: center;
+    gap: 35px;
+    background: rgba(30, 41, 59, 0.7);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 30px;
+    border-radius: 20px;
+    max-width: 900px;
+    width: 100%;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+}
+
+/* Foto Aspek Rasio 3:4 */
+.photo-frame {
+    width: 240px;
+    aspect-ratio: 3 / 4;
+    border-radius: 15px;
+    overflow: hidden;
+    flex-shrink: 0;
+    border: 3px solid #38bdf8;
+    box-shadow: 0 10px 25px rgba(56, 189, 248, 0.25);
+}
+
+.photo-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.4s ease;
+}
+
+.photo-frame:hover img {
+    transform: scale(1.05);
+}
+
+.biodata-info h3 {
+    font-size: 1.8rem;
+    color: #38bdf8;
+    margin-bottom: 15px;
+}
+
+.bio-list {
+    list-style: none;
+    margin-bottom: 15px;
+}
+
+.bio-list li {
+    display: flex;
+    margin-bottom: 8px;
+    font-size: 0.95rem;
+}
+
+.bio-list li strong {
+    width: 125px;
+    color: #cbd5e1;
+    flex-shrink: 0;
+}
+
+.bio-list li span {
+    color: #f1f5f9;
+}
+
+.wa-link {
+    color: #4ade80;
+    text-decoration: none;
+    font-weight: 600;
+    transition: color 0.3s ease;
+}
+
+.wa-link:hover {
+    color: #22c55e;
+    text-decoration: underline;
+}
+
+.bio-desc {
+    background: rgba(15, 23, 42, 0.5);
+    padding: 12px 15px;
+    border-radius: 10px;
+    border-left: 3px solid #38bdf8;
+    font-size: 0.9rem;
+    line-height: 1.5;
+    color: #cbd5e1;
+}
+
+/* --- STYLING SLIDE 3: SKILL --- */
+.section-inner {
+    max-width: 1000px;
+    width: 100%;
+}
+
+.section-inner h3 {
+    text-align: center;
+    font-size: 1.9rem;
+    margin-bottom: 25px;
+    color: #38bdf8;
+}
+
+.skill-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+}
+
+.skill-card {
+    background: rgba(30, 41, 59, 0.7);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 22px;
+    border-radius: 16px;
+    transition: transform 0.3s ease, border-color 0.3s ease;
+}
+
+.skill-card:hover {
+    transform: translateY(-5px);
+    border-color: #38bdf8;
+    background: rgba(30, 41, 59, 0.95);
+}
+
+.skill-card i {
+    font-size: 2rem;
+    color: #38bdf8;
+    margin-bottom: 12px;
+}
+
+.skill-card h4 {
+    font-size: 1.15rem;
+    margin-bottom: 8px;
+}
+
+.skill-card p {
+    font-size: 0.88rem;
+    color: #94a3b8;
+    line-height: 1.5;
+}
+
+/* --- STYLING SLIDE 4: EXPERIENCE --- */
+.timeline {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    border-left: 3px solid #38bdf8;
+    padding-left: 25px;
+    margin-left: 10px;
+}
+
+.timeline-item {
+    background: rgba(30, 41, 59, 0.7);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 18px 22px;
+    border-radius: 14px;
+    position: relative;
+    transition: transform 0.3s ease;
+}
+
+.timeline-item:hover {
+    transform: translateX(8px);
+    border-color: #818cf8;
+}
+
+.timeline-item::before {
+    content: '';
+    position: absolute;
+    left: -34px;
+    top: 22px;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: #38bdf8;
+    border: 3px solid #0f172a;
+}
+
+.timeline-item .year {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: #38bdf8;
+    text-transform: uppercase;
+}
+
+.timeline-item h4 {
+    font-size: 1.1rem;
+    margin: 4px 0 6px 0;
+}
+
+.timeline-item p {
+    font-size: 0.88rem;
+    color: #cbd5e1;
+    line-height: 1.45;
+}
+
+/* ================= 3. FOOTER (BAGIAN BAWAH) ================= */
+footer {
+    height: 60px;
+    background: rgba(15, 23, 42, 0.9);
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 100;
+}
+
+.social-links {
+    display: flex;
+    gap: 30px;
+}
+
+.social-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    text-decoration: none;
+    color: #cbd5e1;
+    font-size: 0.9rem;
+    font-weight: 500;
+    padding: 6px 14px;
+    border-radius: 20px;
+    transition: all 0.3s ease;
+}
+
+.social-item i {
+    font-size: 1.2rem;
+}
+
+.social-item.ig:hover {
+    color: #f472b6;
+    background: rgba(244, 114, 182, 0.15);
+}
+
+.social-item.tt:hover {
+    color: #2dd4bf;
+    background: rgba(45, 212, 191, 0.15);
+}
+
+.social-item.yt:hover {
+    color: #f87171;
+    background: rgba(248, 113, 113, 0.15);
+}
+
+/* ================= RESPONSIVE MOBILE / TABLET ================= */
+@media (max-width: 768px) {
+    header {
+        flex-direction: column;
+        height: auto;
+        padding: 10px;
+        gap: 8px;
+    }
+
+    .menu-item {
+        padding: 6px 12px;
+        font-size: 0.8rem;
+    }
+
+    .home-content h2 {
+        font-size: 1.8rem;
+    }
+
+    .about-container {
+        flex-direction: column;
+        padding: 20px;
+        gap: 20px;
+    }
+
+    .photo-frame {
+        width: 150px;
+    }
+
+    .skill-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .social-links {
+        gap: 12px;
+    }
+
+    .social-item span {
+        font-size: 0.8rem;
+    }
+}
